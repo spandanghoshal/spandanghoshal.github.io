@@ -750,30 +750,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 540; line-height: 1.
 
 /* ---------- CTA band ---------- */
 .cta-band {
-  background: var(--ink);
-  color: #e9e1cf;
+  background: transparent;
+  color: var(--ink);
   padding: 4.2rem 0;
   position: relative;
-  overflow: hidden;
 }
-.cta-band::before {
-  content: "∑ ∫ τ̂ λ 𝔼 σ² ν ϕ ℙ χ ξ Δ";
-  position: absolute;
-  inset: 0;
-  font-family: var(--font-display);
-  font-size: 5.4rem;
-  font-style: italic;
-  color: rgba(243, 236, 221, .05);
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  letter-spacing: .8em;
-  pointer-events: none;
-}
-.cta-band h2 { color: #f6f0e0; font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: .8rem; }
-.cta-band p { color: #b9ae94; max-width: 38rem; margin-bottom: 1.8rem; }
-.cta-band .btn { border-color: #b9ae94; color: #e9e1cf; }
-.cta-band .btn:hover { background: #e9e1cf; color: var(--ink); border-color: #e9e1cf; }
+.cta-band h2 { color: var(--ink); font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: .8rem; }
+.cta-band p { color: var(--ink-soft); max-width: 38rem; margin-bottom: 1.8rem; }
 
 /* ---------- Page header (interior pages) ---------- */
 .page-header { padding: 4.8rem 0 1.4rem; }
@@ -885,8 +868,10 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 
 /* Lotus divider between sections, replacing the plain rule */
-.section + .section { border-top: none; position: relative; }
-.section + .section::before {
+.section + .section,
+.section + .cta-band { border-top: none; position: relative; }
+.section + .section::before,
+.section + .cta-band::before {
   content: "";
   position: absolute;
   top: 0;
@@ -962,23 +947,8 @@ main, .site-footer { position: relative; z-index: 1; }
   background: url("images/divider.svg") center / contain no-repeat;
 }
 
-/* Mandala watermark inside the dark call-to-action band */
-.cta-band { overflow: hidden; }
-.cta-band::after {
-  content: "";
-  position: absolute;
-  width: 520px;
-  aspect-ratio: 1;
-  right: -170px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: url("images/mandala.svg") center / contain no-repeat;
-  opacity: .22;
-  pointer-events: none;
-}
 .cta-band .container { position: relative; z-index: 1; }
 .footer-links { flex-wrap: wrap; }
-.cta-band::before { display: none; }
 
 /* Compact research cards: 2 x 2, numeral in a side column */
 .cards-grid {
@@ -1292,14 +1262,6 @@ html[data-theme="dark"] .plink--scholar:hover { color: #72a4ff; border-color: #7
 html[data-theme="dark"] .plink--youtube:hover { color: #f26661; border-color: #f26661; }
 html[data-theme="dark"] .plink--arxiv:hover   { color: #ea6e6e; border-color: #ea6e6e; }
 
-html[data-theme="dark"] .cta-band {
-  background: linear-gradient(180deg, #1d1812 0%, #13100c 100%);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-}
-html[data-theme="dark"] .cta-band h2 { color: var(--ink); }
-html[data-theme="dark"] .cta-band p  { color: var(--ink-soft); }
 html[data-theme="dark"] .cta-band .btn {
   border-color: var(--gold);
   color: var(--ink);
@@ -1309,7 +1271,6 @@ html[data-theme="dark"] .cta-band .btn:hover {
   border-color: var(--gold);
   color: #15120e;
 }
-html[data-theme="dark"] .cta-band::after { opacity: .16; }
 
 html[data-theme="dark"] .mandala--a,
 html[data-theme="dark"] .mandala--b { opacity: .13; }
@@ -1319,6 +1280,7 @@ html[data-theme="dark"] .mandala--b { opacity: .13; }
 }
 
 html[data-theme="dark"] .section + .section::before,
+html[data-theme="dark"] .section + .cta-band::before,
 html[data-theme="dark"] .site-footer::before { opacity: .74; }
 
 html[data-theme="dark"] .portrait-frame img,
