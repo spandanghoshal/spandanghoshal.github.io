@@ -23,17 +23,42 @@
   var SHIFT = 1.1;
   var SCALE = 2.0;
 
-  var COL = {
-    paper:  [251, 248, 240],
-    moss:   [68, 96, 77],
-    accent: [151, 68, 31],
-    gold:   [173, 138, 59],
-    deep:   [74, 38, 20],
-    ink:    "#292317",
-    inkSoft: "#5d5443",
-    faint:  "#8a8070",
-    rule:   "#d9cdb4"
+  var PALETTES = {
+    light: {
+      paper:    [251, 248, 240],
+      moss:     [68, 96, 77],
+      accent:   [151, 68, 31],
+      distMid:  [173, 138, 59],
+      distHi:   [74, 38, 20],
+      ink:      "#292317",
+      inkSoft:  "#5d5443",
+      faint:    "#8a8070",
+      rule:     "#d9cdb4",
+      pillBg:   "rgba(251,248,240,.92)",
+      cursor:   "rgba(41,35,23,.55)",
+      block:    "rgba(41,35,23,.85)",
+      scanFill: "rgba(173,138,59,.16)"
+    },
+    dark: {
+      paper:    [30, 26, 20],
+      moss:     [127, 168, 139],
+      accent:   [217, 126, 79],
+      distMid:  [158, 90, 44],
+      distHi:   [228, 188, 98],
+      ink:      "#ece4d4",
+      inkSoft:  "#b8ad98",
+      faint:    "#887e6c",
+      rule:     "#342d22",
+      pillBg:   "rgba(30,26,20,.92)",
+      cursor:   "rgba(236,228,212,.55)",
+      block:    "rgba(236,228,212,.82)",
+      scanFill: "rgba(207,169,84,.18)"
+    }
   };
+  function getPalette() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? PALETTES.dark : PALETTES.light;
+  }
+  var COL = getPalette();
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -167,7 +192,7 @@
     for (i = 0; i < N; i++) {
       for (j = 0; j < N; j++) {
         var v = i === j ? 0 : Math.max(0, Math.min(1, (Dm[i * N + j] - lo) / (hi - lo)));
-        var col = v < 0.55 ? lerp(COL.paper, COL.gold, v / 0.55) : lerp(COL.gold, COL.deep, (v - 0.55) / 0.45);
+        var col = v < 0.55 ? lerp(COL.paper, COL.distMid, v / 0.55) : lerp(COL.distMid, COL.distHi, (v - 0.55) / 0.45);
         var p = (i * N + j) * 4;
         dd.data[p] = col[0]; dd.data[p + 1] = col[1]; dd.data[p + 2] = col[2]; dd.data[p + 3] = 255;
       }
@@ -212,7 +237,7 @@
       ctx.font = "italic 600 10px " + serif;
       var tw = tauW + ctx.measureText(label).width + 1;
       var lx = Math.min(x + 6, ctx.canvas.clientWidth - tw - 6);
-      ctx.fillStyle = "rgba(251,248,240,.92)";
+      ctx.fillStyle = COL.pillBg;
       ctx.fillRect(lx - 3, top - 15, tw + 6, 21);
       ctx.fillStyle = ctx.strokeStyle = "rgb(" + COL.accent.join(",") + ")";
       ctx.font = "italic 600 14px " + serif;
@@ -237,7 +262,7 @@
     if (tNow > 0) ctx.drawImage(heatImg, 0, 0, tNow, D, 0, 0, w * tNow / N, h);
     /* scanning cursor */
     if (tNow > 0 && tNow < N) {
-      ctx.fillStyle = "rgba(41,35,23,.55)";
+      ctx.fillStyle = COL.cursor;
       ctx.fillRect(w * tNow / N, 0, 1.5, h);
     }
     marker(ctx, w * est[0] / N, h, phase(time, T_SCAN1, T_MARK1) * fade, "1", 16);
@@ -273,7 +298,7 @@
       var cuts = [0, Math.min(est[0], est[1]), Math.max(est[0], est[1]), N];
       ctx.save();
       ctx.globalAlpha = bA;
-      ctx.strokeStyle = "rgba(41,35,23,.85)";
+      ctx.strokeStyle = COL.block;
       ctx.lineWidth = 1.5;
       for (var i = 0; i < 3; i++) {
         var x0 = w * cuts[i] / N, x1 = w * cuts[i + 1] / N;
@@ -327,7 +352,7 @@
       ctx.lineTo(w * r.last.k / N, base);
       ctx.lineTo(w * stage1.vals[0].k / N, base);
       ctx.closePath();
-      ctx.fillStyle = "rgba(173,138,59,.16)";
+      ctx.fillStyle = COL.scanFill;
       ctx.fill();
     }
 
@@ -434,4 +459,12 @@
     }
   });
   window.addEventListener("resize", function () { if (!visible) render(T_HOLD - 1); });
+  window.addEventListener("themechange", function () {
+    COL = getPalette();
+    if (X && Dm) {
+      buildImages();
+      var t = reduce ? (T_HOLD - 1) : (start !== null ? ((pausedAt !== null ? pausedAt : performance.now()) - start) : 0);
+      render(Math.max(0, t));
+    }
+  });
 })();

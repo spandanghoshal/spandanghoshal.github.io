@@ -1,8 +1,55 @@
 /* Spandan Ghoshal — site interactions
-   Scroll reveals, masthead shadow, mobile navigation. */
+   Theme toggle, scroll reveals, masthead shadow, mobile navigation. */
 
 (function () {
   "use strict";
+
+  /* Night mode ("Lamp-lit Manuscript") toggle */
+  (function () {
+    var root = document.documentElement;
+    var STORAGE_KEY = "sg-theme";
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved === "dark") root.setAttribute("data-theme", "dark");
+    else if (saved === "light") root.removeAttribute("data-theme");
+
+    var btn = document.querySelector(".theme-toggle");
+    var mastheadInner = document.querySelector(".masthead-inner");
+    if (!btn && mastheadInner) {
+      btn = document.createElement("button");
+      btn.className = "theme-toggle";
+      btn.type = "button";
+      btn.innerHTML =
+        '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
+        '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></svg>';
+      mastheadInner.appendChild(btn);
+    }
+
+    function syncButton() {
+      if (!btn) return;
+      var isDark = root.getAttribute("data-theme") === "dark";
+      var label = isDark ? "Switch to day mode" : "Switch to night mode";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+
+    if (btn) {
+      syncButton();
+      btn.addEventListener("click", function () {
+        root.classList.add("theme-transition");
+        var nextDark = root.getAttribute("data-theme") !== "dark";
+        if (nextDark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        try { localStorage.setItem(STORAGE_KEY, nextDark ? "dark" : "light"); } catch (e) {}
+        syncButton();
+        if (typeof CustomEvent === "function") {
+          window.dispatchEvent(new CustomEvent("themechange", { detail: { dark: nextDark } }));
+        }
+        window.setTimeout(function () { root.classList.remove("theme-transition"); }, 420);
+      });
+    }
+  })();
 
   /* Masthead shadow on scroll */
   var masthead = document.querySelector(".masthead");
