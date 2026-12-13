@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Spandan Ghoshal</title>
-  <meta name="description" content="Software projects, statistical tools, and open-source contributions by Spandan Ghoshal, PhD candidate at ISI Kolkata." />
+  <meta name="description" content="Open-source R packages (squadcp and shpcp), statistical software, and reproducible simulation studies by Spandan Ghoshal, PhD candidate at ISI Kolkata." />
   <meta name="author" content="Spandan Ghoshal" />
   <link rel="canonical" href="https://spandanghoshal.github.io/projects.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,20 +45,98 @@
     <header class="page-header page-header-plain">
       <div class="container">
         <h1 class="reveal is-visible">Software, simulation,<br /><em>and collaborative work.</em></h1>
+        <p class="lede reveal reveal-d1 is-visible">
+          Open-source R packages with fast C++ backends written alongside our papers, designed so a single function call handles practical change&#8209;point analysis in any dimension.
+        </p>
       </div>
     </header>
 
     <section class="section">
       <div class="container">
-        <div class="prose reveal is-visible">
+        <p class="eyebrow reveal is-visible">Open-Source Software</p>
+        <h2 class="section-title reveal is-visible">R packages</h2>
+
+        <div class="pkg-grid">
+          <!-- squadcp -->
+          <article class="pkg-card reveal is-visible">
+            <div class="pkg-head">
+              <a class="pkg-logo-link" href="https://github.com/spandanghoshal/squadcp" target="_blank" rel="noopener" aria-label="squadcp on GitHub">
+                <img class="pkg-hex" src="images/squadcp-logo.png" alt="squadcp R package hex sticker showing a 2x2 pairwise distance block matrix and scan statistic curve" width="217" height="256" />
+              </a>
+              <div>
+                <p class="pkg-kicker">R Package &middot; C++ / Rcpp</p>
+                <h3 class="pkg-title"><a href="https://github.com/spandanghoshal/squadcp" target="_blank" rel="noopener">squadcp</a></h3>
+                <p class="pkg-sub">Pairwise-distance change&#8209;point detection in high dimensions</p>
+              </div>
+            </div>
+            <p class="pkg-desc">
+              Implements <strong>SQUAD</strong> (<em>Squared Quantification Using Average Distances</em>) and energy scans from Ghoshal, Banerjee &amp; Ghosh (2025). Uses 2&#8209;D cumulative sums of the pairwise distance matrix for <em>O</em>(<em>n</em><sup>2</sup>) single, two&#8209;index, recursive SQUAD, and seeded binary segmentation scans across Euclidean, &ell;<sub>1</sub>, bounded exponential, and generalized &phi;&#8209;distances, with calibrated block permutation for temporally dependent series.
+            </p>
+            <div class="pkg-install" aria-label="Install squadcp in R">
+              <code>remotes::install_github("spandanghoshal/squadcp")</code>
+              <button class="pkg-copy" type="button" data-copy='remotes::install_github("spandanghoshal/squadcp")'>Copy</button>
+            </div>
+            <div class="card-tags">
+              <span>High-dimensional</span>
+              <span>O(n&sup2;) prefix sums</span>
+              <span>Recursive &amp; Seeded BS</span>
+              <span>Block permutation</span>
+            </div>
+            <div class="pub-links">
+              <a href="https://github.com/spandanghoshal/squadcp" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://arxiv.org/abs/2511.10078" target="_blank" rel="noopener">arXiv:2511.10078</a>
+              <a href="research.html#demo">Live demo</a>
+            </div>
+          </article>
+
+          <!-- shpcp -->
+          <article class="pkg-card reveal reveal-d1 is-visible">
+            <div class="pkg-head">
+              <a class="pkg-logo-link" href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener" aria-label="shpcp on GitHub">
+                <img class="pkg-hex" src="images/shpcp-logo.png" alt="shpcp R package hex sticker showing a shortest Hamiltonian path crossing a change-point boundary" width="221" height="256" />
+              </a>
+              <div>
+                <p class="pkg-kicker">R Package &middot; C++ / Rcpp</p>
+                <h3 class="pkg-title"><a href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener">shpcp</a></h3>
+                <p class="pkg-sub">Change&#8209;point detection with the shortest Hamiltonian path</p>
+              </div>
+            </div>
+            <p class="pkg-desc">
+              Distribution&#8209;free change&#8209;point detection in any dimension from Ghoshal, Dawn, Roy &amp; Ghosh (2026). Observations are joined by a Kruskal&#8209;type shortest Hamiltonian path built from pairwise distances alone; because the null law depends only on sample size, <em>p</em>&#8209;values are exact without permuting data and single change&#8209;points come with exact&#8209;coverage confidence sets, alongside wild binary segmentation and interlaced scans.
+            </p>
+            <div class="pkg-install" aria-label="Install shpcp in R">
+              <code>remotes::install_github("spandanghoshal/shpcp")</code>
+              <button class="pkg-copy" type="button" data-copy='remotes::install_github("spandanghoshal/shpcp")'>Copy</button>
+            </div>
+            <div class="card-tags">
+              <span>Exact p-values</span>
+              <span>Confidence sets</span>
+              <span>Graph-based</span>
+              <span>Wild binary seg.</span>
+            </div>
+            <div class="pub-links">
+              <a href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener">GitHub</a>
+              <a href="research.html">Research overview</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Repositories</p>
+        <h2 class="section-title reveal">Simulation &amp; replication code</h2>
+        <div class="prose reveal">
           <p class="dropcap">
-            Most of what I build lives on GitHub rather than on this page &mdash; simulation studies,
-            statistical software, and code written alongside the papers it supports. A repository
-            tends to age better than a project description, so that is where things are kept current.
+            Most of the rest of what I build lives directly on GitHub &mdash; simulation studies,
+            numerical experiments, and replication scripts written alongside the papers they support.
+            A repository tends to age better than a static summary, so that is where active code is
+            kept current.
           </p>
         </div>
-        <p style="margin-top: 1.8rem;" class="reveal is-visible">
-          <a class="btn btn-solid" href="https://github.com/spandanghoshal" target="_blank" rel="noopener">Visit my GitHub</a>
+        <p style="margin-top: 1.8rem;" class="reveal">
+          <a class="btn btn-solid" href="https://github.com/spandanghoshal" target="_blank" rel="noopener">Visit my GitHub <span>&rarr;</span></a>
         </p>
       </div>
     </section>
