@@ -1561,3 +1561,31 @@ html[data-theme="dark"] .pkg-copy.is-copied {
   border-color: #5b8267;
   color: #fffdf8;
 }
+
+/* ---------- Concise research interest pointers ---------- */
+.interest-list {
+  list-style: none;
+  max-width: 72ch;
+  margin-top: 1.35rem;
+}
+.interest-list li {
+  position: relative;
+  padding: .48rem 0 .48rem 1.35rem;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+.interest-list li::before {
+  content: "";
+  position: absolute;
+  left: .1rem;
+  top: calc(.48rem + .68em);
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.interest-list strong {
+  font-family: var(--font-display);
+  font-weight: 560;
+  color: var(--ink);
+}
