@@ -156,6 +156,176 @@
     });
   });
 
+  /* Interactive gallery lightbox slider */
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".gallery-grid .gallery-item"));
+    if (!items.length) return;
+
+    var photos = items.map(function (fig) {
+      var img = fig.querySelector("img");
+      var cap = fig.querySelector("figcaption");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        alt: img ? img.getAttribute("alt") : "",
+        caption: cap ? cap.textContent.trim() : "",
+        trigger: fig
+      };
+    });
+
+    var lb = document.createElement("div");
+    lb.className = "lb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Photo gallery viewer");
+    lb.innerHTML =
+      '<div class="lb-top">' +
+        '<span class="lb-count" aria-live="polite"></span>' +
+        '<button class="lb-btn lb-close" type="button" aria-label="Close gallery" title="Close (Esc)">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="lb-stage">' +
+        '<button class="lb-btn lb-nav lb-prev" type="button" aria-label="Previous photo" title="Previous (\u2190)">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="lb-img-wrap"><img class="lb-img" alt="" /></div>' +
+        '<button class="lb-btn lb-nav lb-next" type="button" aria-label="Next photo" title="Next (\u2192)">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="lb-bottom">' +
+        '<p class="lb-caption"></p>' +
+        '<div class="lb-thumbs" role="tablist" aria-label="Gallery thumbnails"></div>' +
+      '</div>';
+    document.body.appendChild(lb);
+
+    var imgEl = lb.querySelector(".lb-img");
+    var capEl = lb.querySelector(".lb-caption");
+    var countEl = lb.querySelector(".lb-count");
+    var thumbsEl = lb.querySelector(".lb-thumbs");
+    var closeBtn = lb.querySelector(".lb-close");
+    var prevBtn = lb.querySelector(".lb-prev");
+    var nextBtn = lb.querySelector(".lb-next");
+    var stageEl = lb.querySelector(".lb-stage");
+
+    var thumbBtns = photos.map(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lb-thumb";
+      b.setAttribute("aria-label", "View photo " + (i + 1) + ": " + p.caption);
+      var im = document.createElement("img");
+      im.src = p.src;
+      im.alt = "";
+      im.loading = "lazy";
+      b.appendChild(im);
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (i !== idx) show(i, i > idx ? 1 : -1);
+      });
+      thumbsEl.appendChild(b);
+      return b;
+    });
+
+    var idx = 0;
+    var isOpen = false;
+
+    function preload(i) {
+      var n = photos.length;
+      var p = photos[((i % n) + n) % n];
+      if (p && p.src) { var im = new Image(); im.src = p.src; }
+    }
+
+    function show(newIdx, dir) {
+      var n = photos.length;
+      idx = ((newIdx % n) + n) % n;
+      var p = photos[idx];
+
+      imgEl.classList.remove("is-Next", "is-Prev");
+      if (dir) {
+        void imgEl.offsetWidth;
+        imgEl.classList.add(dir > 0 ? "is-Next" : "is-Prev");
+      }
+      imgEl.src = p.src;
+      imgEl.alt = p.alt || p.caption;
+      capEl.textContent = p.caption;
+      countEl.innerHTML = (idx + 1) + '<em>/</em>' + n;
+
+      thumbBtns.forEach(function (b, i) {
+        var active = i === idx;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        if (active && b.scrollIntoView) {
+          try { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+        }
+      });
+
+      preload(idx + 1);
+      preload(idx - 1);
+    }
+
+    function openAt(i) {
+      isOpen = true;
+      show(i, 0);
+      lb.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      lb.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (photos[idx] && photos[idx].trigger) photos[idx].trigger.focus();
+    }
+
+    items.forEach(function (fig, i) {
+      fig.addEventListener("click", function () { openAt(i); });
+      fig.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openAt(i);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", close);
+    prevBtn.addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1, -1); });
+    nextBtn.addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1, 1); });
+
+    stageEl.addEventListener("click", function (e) {
+      if (e.target === stageEl || e.target.classList.contains("lb-img-wrap")) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1, 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1, -1); }
+      else if (e.key === "Home") { e.preventDefault(); show(0, -1); }
+      else if (e.key === "End") { e.preventDefault(); show(photos.length - 1, 1); }
+    });
+
+    /* Touch swipe support for mobile */
+    var touchX = null, touchY = null;
+    lb.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 1) {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (touchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      var dy = e.changedTouches[0].clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) show(idx + 1, 1);
+        else show(idx - 1, -1);
+      }
+    }, { passive: true });
+  })();
+
   /* Footer year */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
