@@ -2234,3 +2234,165 @@ html[data-theme="dark"] .pkg-copy.is-copied {
     padding: 1.25rem 0;
   }
 }
+
+/* ---------- Interactive demo: SHP ---------- */
+.demo-block {
+  margin-top: 2.8rem;
+}
+.demo-subhead {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 540;
+  color: var(--ink);
+  margin-bottom: .35rem;
+}
+.demo-sublede {
+  font-size: 1.03rem;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+.demo-block .fig-frame {
+  margin-top: 1.2rem;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.2rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.demo-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.demo-pill {
+  font-family: var(--font-ui);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: .3rem .78rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.demo-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.demo-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fdf9ef;
+}
+html[data-theme="dark"] .demo-pill.is-active {
+  background: #b95a2d;
+  border-color: #b95a2d;
+  color: #fdf9ef;
+}
+
+.demo-slider-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .85rem;
+}
+.demo-slider-label {
+  font-family: var(--font-ui);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.demo-tval {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 3.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.shpviz-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.shpviz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.shpviz-path,
+.shpviz-scan {
+  height: 295px;
+  width: 100%;
+  display: block;
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+  background: var(--paper-raised);
+}
+
+.demo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--font-ui);
+  font-size: .74rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.demo-stats b {
+  display: block;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.demo-stats span {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.demo-note {
+  margin-top: .95rem;
+  padding: .75rem 1rem;
+  border-left: 2px solid var(--gold);
+  background: var(--paper);
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.demo-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .shpviz-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .shpviz-path { height: 240px; }
+  .shpviz-scan { height: 185px; }
+  .demo-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

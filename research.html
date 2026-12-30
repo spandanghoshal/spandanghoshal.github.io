@@ -89,6 +89,7 @@
               <div class="pub-links">
                 <a href="https://arxiv.org/abs/2612.23958" target="_blank" rel="noopener">arXiv:2612.23958</a>
                 <a href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener">R package (shpcp)</a>
+                <a href="#demo-shp">Live demo</a>
               </div>
             </div>
           </li>
@@ -108,28 +109,73 @@
 
     <section class="section" id="demo">
       <div class="container">
-        <h2 class="section-title reveal">Interactive demo</h2>
-        <p class="lede reveal reveal-d1">
-          A live illustration of <a href="https://arxiv.org/abs/2511.10078" target="_blank" rel="noopener">change-point detection based on pairwise distances</a>.
-          In high dimensions a shift can be spread thinly over many coordinates, invisible in any single one,
-          yet it leaves a clear block pattern in the distances between observations.
-        </p>
-        <figure class="fig-frame cpviz" aria-label="Animated simulation: a 60-dimensional data stream with two change-points, its pairwise distance matrix, and a scan statistic that detects both changes">
-          <div class="cpviz-grid">
-            <div class="cpviz-col">
-              <p class="cpviz-label"><span>(a)</span> A 60-dimensional data stream</p>
-              <canvas class="cpviz-heat"></canvas>
-              <p class="cpviz-label cpviz-label--gap"><span>(c)</span> Scan statistic from pairwise distances</p>
-              <canvas class="cpviz-scan"></canvas>
+        <h2 class="section-title reveal">Interactive demos</h2>
+
+        <div class="demo-block" id="demo-squad">
+          <h3 class="demo-subhead reveal">1. SQUAD: Pairwise-Distance Change-Point Detection</h3>
+          <p class="demo-sublede reveal">
+            A live illustration of <a href="https://arxiv.org/abs/2511.10078" target="_blank" rel="noopener">arXiv:2511.10078</a>.
+            In high dimensions a shift can be spread thinly over many coordinates, invisible in any single one,
+            yet it leaves a clear block pattern in the distances between observations.
+          </p>
+          <figure class="fig-frame cpviz" aria-label="Animated simulation: a 60-dimensional data stream with two change-points, its pairwise distance matrix, and a scan statistic that detects both changes">
+            <div class="cpviz-grid">
+              <div class="cpviz-col">
+                <p class="cpviz-label"><span>(a)</span> A 60-dimensional data stream</p>
+                <canvas class="cpviz-heat"></canvas>
+                <p class="cpviz-label cpviz-label--gap"><span>(c)</span> Scan statistic from pairwise distances</p>
+                <canvas class="cpviz-scan"></canvas>
+              </div>
+              <div class="cpviz-col">
+                <p class="cpviz-label"><span>(b)</span> Pairwise distance matrix</p>
+                <canvas class="cpviz-dist"></canvas>
+                <div class="cpviz-readout" aria-live="polite"></div>
+              </div>
             </div>
-            <div class="cpviz-col">
-              <p class="cpviz-label"><span>(b)</span> Pairwise distance matrix</p>
-              <canvas class="cpviz-dist"></canvas>
-              <div class="cpviz-readout" aria-live="polite"></div>
+            <figcaption class="fig-caption"><strong>Fig. 1.</strong> A simulated 60-dimensional sequence with two change-points: a sparse mean shift in 12 coordinates, barely visible by eye, followed by a change in scale. As the data arrive, the matrix of generalized pairwise distances (b) develops a block structure, and a scan statistic built from it (c) locates both changes by binary segmentation. A fresh sample is drawn on every cycle.</figcaption>
+          </figure>
+        </div>
+
+        <div class="demo-block" id="demo-shp">
+          <h3 class="demo-subhead reveal">2. Shortest Hamiltonian Path &amp; Asymptotic Locality</h3>
+          <p class="demo-sublede reveal">
+            Interactive illustration of <a href="https://arxiv.org/abs/2612.23958" target="_blank" rel="noopener">arXiv:2612.23958</a>.
+            Watch the shortest Hamiltonian path trace through the sample and sweep the split <em>t</em> (or drag the slider / scan plot yourself). Compare a mean shift, a pure scale shift with identical means, and a non-local random ordering.
+          </p>
+          <figure class="fig-frame shpviz" aria-label="Interactive simulation of change-point detection along a shortest Hamiltonian path">
+            <div class="demo-controls">
+              <div class="demo-btn-group" role="group" aria-label="Simulation regime">
+                <button class="demo-pill is-active" type="button" data-shp-scenario="mean">Mean shift (SHP)</button>
+                <button class="demo-pill" type="button" data-shp-scenario="scale">Scale shift (SHP)</button>
+                <button class="demo-pill" type="button" data-shp-scenario="random">Non-local (random path)</button>
+              </div>
+              <div class="demo-btn-group">
+                <button class="demo-pill shpviz-play" type="button" aria-pressed="true">Pause</button>
+                <button class="demo-pill shpviz-new" type="button">New sample</button>
+              </div>
             </div>
-          </div>
-          <figcaption class="fig-caption"><strong>Fig. 1.</strong> A simulated 60-dimensional sequence with two change-points: a sparse mean shift in 12 coordinates, barely visible by eye, followed by a change in scale. As the data arrive, the matrix of generalized pairwise distances (b) develops a block structure, and a scan statistic built from it (c) locates both changes by binary segmentation. A fresh sample is drawn on every cycle.</figcaption>
-        </figure>
+            <div class="shpviz-grid">
+              <div>
+                <p class="cpviz-label"><span>(a)</span> Shortest Hamiltonian path colored by split t</p>
+                <canvas class="shpviz-path"></canvas>
+              </div>
+              <div>
+                <p class="cpviz-label"><span>(b)</span> Exact distribution-free scan Z(t) &middot; drag to scrub</p>
+                <canvas class="shpviz-scan"></canvas>
+              </div>
+            </div>
+            <div class="demo-slider-row">
+              <label class="demo-slider-label" for="shp-t-slider">Split t</label>
+              <input id="shp-t-slider" class="shpviz-slider" type="range" min="5" max="39" value="22" />
+              <span class="demo-tval shpviz-tval">t = 22</span>
+            </div>
+            <div class="demo-stats shpviz-readout" aria-live="polite"></div>
+            <p class="demo-note">
+              <strong>Asymptotically local paths</strong> (introduced in Ghoshal, Dawn, Roy &amp; Ghosh, Dec 2026, <a href="https://arxiv.org/abs/2612.23958" target="_blank" rel="noopener">arXiv:2612.23958</a>): an ordering whose edges concentrate on nearby points as the sample size grows. Because of this property, the path purity at the change-point separates into a purely distributional part and a path-locality part, explaining why greedy, 2-opt, and Hilbert-curve paths retain exact finite-sample inference and sharp localization.
+            </p>
+            <figcaption class="fig-caption"><strong>Fig. 2.</strong> Points with index <em>i &le; t</em> are shown in sage, <em>i &gt; t</em> in terracotta, and edges crossing the split in luminous gold. Because the path is a single line, the null distribution of the crossing count <em>C(t)</em> depends only on the sample size <em>n</em>.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -234,6 +280,7 @@
   </footer>
 
   <script src="cpviz.js"></script>
+  <script src="shpviz.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
