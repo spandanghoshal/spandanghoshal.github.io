@@ -16,6 +16,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://spandanghoshal.github.io/genealogy.html</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://spandanghoshal.github.io/projects.html</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>

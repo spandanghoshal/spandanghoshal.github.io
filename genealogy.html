@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Genealogy | Spandan Ghoshal</title>
+  <meta name="description" content="Interactive Mathematics Genealogy Project ancestry graph of Spandan Ghoshal (ISI Kolkata), tracing multi-advisor lineages through Anil K. Ghosh, Probal Chaudhuri, Charles J. Stone, Samuel Karlin, Salomon Bochner, David Hilbert, Issai Schur, Carl Friedrich Gauss, Leonhard Euler, Leibniz, and Copernicus." />
+  <meta name="keywords" content="Spandan Ghoshal genealogy, Mathematics Genealogy Project, Anil K. Ghosh, Probal Chaudhuri, ISI Kolkata, David Hilbert, Carl Friedrich Gauss, Leonhard Euler" />
+  <meta name="author" content="Spandan Ghoshal" />
+  <link rel="canonical" href="https://spandanghoshal.github.io/genealogy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem("sg-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">Spandan <span class="brand-mark">Ghoshal</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M1 1h18M1 7h18M1 13h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="music.html">Music</a>
+        <a class="nav-cv" href="CV_2026-12-09.pdf" target="_blank">CV</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-header page-header-plain">
+      <div class="container">
+        <p class="eyebrow reveal is-visible">Lineage</p>
+        <h1 class="reveal is-visible">Academic &amp; mathematical<br /><em>genealogy.</em></h1>
+        <p class="lede reveal reveal-d1 is-visible">
+          Tracing my doctoral lineage through Prof. Anil K. Ghosh and Prof. Probal Chaudhuri across
+          52 scholars, 13 multi-advisor branching points, and over five centuries of mathematics and statistics.
+        </p>
+      </div>
+    </header>
+
+    <section class="section mgp-section">
+      <div class="mgp-wrap">
+
+        <!-- Controls & Quick-Trace Toolbar -->
+        <div class="mgp-toolbar">
+          <div class="mgp-toolbar-row">
+            <div class="mgp-pills" role="group" aria-label="Quick trace to milestone ancestors">
+              <span class="mgp-toolbar-label">Trace all paths to:</span>
+              <button type="button" class="mgp-pill" data-target="hilbert">Hilbert</button>
+              <button type="button" class="mgp-pill" data-target="weierstrass">Weierstrass</button>
+              <button type="button" class="mgp-pill" data-target="bessel">Bessel</button>
+              <button type="button" class="mgp-pill" data-target="gauss">Gauss</button>
+              <button type="button" class="mgp-pill" data-target="laplace">Laplace</button>
+              <button type="button" class="mgp-pill" data-target="euler">Euler</button>
+              <button type="button" class="mgp-pill" data-target="leibniz">Leibniz</button>
+              <button type="button" class="mgp-pill" data-target="w_snellius">Snellius</button>
+              <button type="button" class="mgp-pill" data-target="copernicus">Copernicus</button>
+            </div>
+            <div class="mgp-actions">
+              <input id="mgpSearch" class="mgp-search" type="search" placeholder="Search scholar…" aria-label="Search scholar" />
+              <button id="mgpSplitsBtn" type="button" class="mgp-btn" title="Highlight all scholars with two or more advisors">Multi-advisor splits</button>
+              <button id="mgpResetBtn" type="button" class="mgp-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graph + Detail Workspace -->
+        <div class="mgp-grid">
+          <div class="mgp-canvas-card">
+            <div class="mgp-canvas-bar">
+              <div class="mgp-legend">
+                <span class="mgp-legend-item"><i style="background: var(--accent);"></i>Modern Statistics &amp; ISI</span>
+                <span class="mgp-legend-item"><i style="background: var(--moss);"></i>Berlin &amp; Göttingen</span>
+                <span class="mgp-legend-item"><i style="background: var(--gold);"></i>Classical &amp; French</span>
+                <span class="mgp-legend-item"><i style="background: var(--ink-soft);"></i>Leiden, Leipzig &amp; Renaissance</span>
+                <span class="mgp-legend-item"><span class="mgp-badge-sample">2+</span>Multi-advisor split</span>
+              </div>
+              <div class="mgp-zoom">
+                <button id="mgpZoomOut" type="button" class="mgp-btn mgp-btn-sm" aria-label="Zoom out">&minus;</button>
+                <span id="mgpZoomLabel" class="mgp-zoom-val">72%</span>
+                <button id="mgpZoomIn" type="button" class="mgp-btn mgp-btn-sm" aria-label="Zoom in">+</button>
+                <button id="mgpFit" type="button" class="mgp-btn mgp-btn-sm">Fit</button>
+              </div>
+            </div>
+
+            <div id="mgpScroll" class="mgp-scroll">
+              <svg id="mgpSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive multi-branch Mathematics Genealogy Project directed acyclic graph"></svg>
+            </div>
+          </div>
+
+          <aside class="mgp-detail" aria-live="polite">
+            <div class="mgp-detail-head">
+              <span id="mgpDetailEra" class="mgp-era-tag"></span>
+              <h2 id="mgpDetailName" class="mgp-detail-name">Spandan Ghoshal</h2>
+              <p id="mgpDetailDates" class="mgp-detail-dates"></p>
+            </div>
+
+            <div class="mgp-detail-group">
+              <div class="mgp-detail-label">Degree &amp; Institution</div>
+              <div id="mgpDetailInst" class="mgp-detail-value"></div>
+            </div>
+
+            <div class="mgp-detail-group">
+              <div class="mgp-detail-label">Distance &amp; Distinct Paths</div>
+              <div id="mgpDetailDist" class="mgp-detail-value"></div>
+            </div>
+
+            <div class="mgp-detail-group">
+              <div class="mgp-detail-label">Contributions</div>
+              <p id="mgpDetailBio" class="mgp-detail-bio"></p>
+            </div>
+
+            <div class="mgp-detail-group">
+              <div class="mgp-detail-label">Advisor(s) in Graph</div>
+              <div id="mgpDetailAdvisors" class="mgp-chip-list"></div>
+            </div>
+
+            <div class="mgp-detail-group">
+              <div class="mgp-detail-label">Student(s) in Graph</div>
+              <div id="mgpDetailStudents" class="mgp-chip-list"></div>
+            </div>
+
+            <div id="mgpPathBox" class="mgp-path-box" hidden>
+              <div class="mgp-detail-label">Highlighted Subgraph</div>
+              <p id="mgpPathText" class="mgp-detail-bio"></p>
+            </div>
+          </aside>
+        </div>
+
+        <p class="mgp-footnote">
+          Compiled from the <a href="https://www.mathgenealogy.org/" target="_blank" rel="noopener">Mathematics Genealogy Project</a>
+          and historical academic records. Click any scholar to illuminate every intersecting path from the present generation upward.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-mantra">vande guro&#7717; &#347;r&#299;-cara&#7751;&#257;ravindam</p>
+      <div class="footer-links">
+        <a href="https://scholar.google.co.in/citations?user=7qqUX0IAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9.5 12 15l10.5-5.5L12 4Z"/><path d="M5.5 11.7v4.6c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.6"/><path d="M22.5 9.5v5.2"/></svg>Scholar</a>
+        <a href="https://arxiv.org/search/?searchtype=author&amp;query=Ghoshal%2C+Spandan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>arXiv</a>
+        <a href="https://www.youtube.com/@Spandan_Ghoshal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>YouTube</a>
+        <a href="mailto:ghoshalspandan@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 6.2 8.4 6.8 8.4-6.8"/></svg>Email</a>
+      </div>
+      <p class="footer-meta">&copy; <span data-year>2026</span> Spandan Ghoshal</p>
+    </div>
+  </footer>
+
+  <script src="genealogy.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
