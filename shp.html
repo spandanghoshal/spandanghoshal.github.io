@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change-Point Detection with the Shortest Hamiltonian Path | Spandan Ghoshal</title>
+  <meta name="description" content="Paper overview, key results on asymptotic locality, and interactive demo for Change-Point Detection with the Shortest Hamiltonian Path (arXiv:2612.23958) by Spandan Ghoshal, Trisha Dawn, Angshuman Roy, and Anil K. Ghosh." />
+  <meta name="author" content="Spandan Ghoshal" />
+  <link rel="canonical" href="https://spandanghoshal.github.io/shp.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem("sg-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">Spandan <span class="brand-mark">Ghoshal</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M1 1h18M1 7h18M1 13h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="music.html">Music</a>
+        <a class="nav-cv" href="CV_2026-12-09.pdf" target="_blank">CV</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-header page-header-plain">
+      <div class="container">
+        <p style="margin-bottom: 1.1rem;">
+          <a class="btn btn-ghost" href="research.html">&larr; All research</a>
+        </p>
+        <h1 class="reveal is-visible">Change-Point Detection with the<br /><em>Shortest Hamiltonian Path</em></h1>
+        <p class="lede reveal is-visible" style="margin-top: .5rem;">
+          Exact Inference and Optimal Localisation in Any Dimension
+        </p>
+        <p class="pub-authors reveal is-visible" style="margin-top: .9rem; font-size: 1.1rem;">
+          <span class="me">Spandan Ghoshal</span>, Trisha Dawn, Angshuman Roy, and Anil K. Ghosh
+        </p>
+        <p class="pub-venue reveal is-visible" style="margin-top: .25rem;">
+          Preprint, December 2026 &middot; arXiv:2612.23958
+        </p>
+        <div class="pub-links reveal is-visible" style="margin-top: 1.25rem;">
+          <a href="https://arxiv.org/abs/2612.23958" target="_blank" rel="noopener">arXiv:2612.23958</a>
+          <a href="https://arxiv.org/pdf/2612.23958" target="_blank" rel="noopener">PDF</a>
+          <a href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener">R package (shpcp)</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal is-visible">Overview &amp; key results</h2>
+        <div class="prose reveal is-visible">
+          <p class="dropcap">
+            We propose a distribution-free method for detecting and localizing a change in distribution
+            in any dimension, including dimensions far larger than the sample size. Observations are
+            joined by a shortest Hamiltonian path built from pairwise distances alone, and a change-point
+            appears as a split of the sequence that the path rarely crosses.
+          </p>
+        </div>
+
+        <ul class="interest-list reveal">
+          <li><strong>Exact finite-sample inference:</strong> because the path is a single line, the null law of the crossing statistic depends only on the sample size, giving exact p-values without resampling and exact-coverage confidence sets for the change-point.</li>
+          <li><strong>Asymptotically local paths &amp; purity decomposition:</strong> a single quantity, the purity of the path at the change-point, governs detection and localization. It decomposes into a purely distributional term and a path-locality term, explaining why cheaper asymptotically local orderings (greedy, 2-opt, and Hilbert-curve paths) can replace the exact shortest path.</li>
+          <li><strong>Optimal localization &amp; minimax rates:</strong> in fixed dimension the test is universally consistent against any distributional change with <em>O<sub>p</sub></em>(1) localization error; in high dimension with fixed sample size, a greedy path detects mean and scale shifts at the minimax rates.</li>
+          <li><strong>Extensions &amp; software:</strong> extends to multiple change-points (via wild binary segmentation and interlaced scans) and serially dependent data, implemented in <a href="https://github.com/spandanghoshal/shpcp" target="_blank" rel="noopener"><code>shpcp</code></a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demo-shp">
+      <div class="container">
+        <h2 class="section-title reveal is-visible">Interactive visualization</h2>
+        <p class="demo-sublede reveal is-visible">
+          Watch the shortest Hamiltonian path trace through the sample and sweep the split <em>t</em> (or drag the slider / scan plot yourself). Compare a mean shift, a pure scale shift with identical means, and a non-local random ordering.
+        </p>
+        <figure class="fig-frame shpviz" aria-label="Interactive simulation of change-point detection along a shortest Hamiltonian path">
+          <div class="demo-controls">
+            <div class="demo-btn-group" role="group" aria-label="Simulation regime">
+              <button class="demo-pill is-active" type="button" data-shp-scenario="mean">Mean shift (SHP)</button>
+              <button class="demo-pill" type="button" data-shp-scenario="scale">Scale shift (SHP)</button>
+              <button class="demo-pill" type="button" data-shp-scenario="random">Non-local (random path)</button>
+            </div>
+            <div class="demo-btn-group">
+              <button class="demo-pill shpviz-play" type="button" aria-pressed="true">Pause</button>
+              <button class="demo-pill shpviz-new" type="button">New sample</button>
+            </div>
+          </div>
+          <div class="shpviz-grid">
+            <div>
+              <p class="cpviz-label"><span>(a)</span> Shortest Hamiltonian path colored by split t</p>
+              <canvas class="shpviz-path"></canvas>
+            </div>
+            <div>
+              <p class="cpviz-label"><span>(b)</span> Exact distribution-free scan Z(t) &middot; drag to scrub</p>
+              <canvas class="shpviz-scan"></canvas>
+            </div>
+          </div>
+          <div class="demo-slider-row">
+            <label class="demo-slider-label" for="shp-t-slider">Split t</label>
+            <input id="shp-t-slider" class="shpviz-slider" type="range" min="5" max="39" value="22" />
+            <span class="demo-tval shpviz-tval">t = 22</span>
+          </div>
+          <div class="demo-stats shpviz-readout" aria-live="polite"></div>
+          <p class="demo-note">
+            <strong>Asymptotically local paths</strong> (introduced in Ghoshal, Dawn, Roy &amp; Ghosh, Dec 2026, <a href="https://arxiv.org/abs/2612.23958" target="_blank" rel="noopener">arXiv:2612.23958</a>): an ordering whose edges concentrate on nearby points as the sample size grows. Because of this property, the path purity at the change-point separates into a purely distributional part and a path-locality part, explaining why greedy, 2-opt, and Hilbert-curve paths retain exact finite-sample inference and sharp localization.
+          </p>
+          <figcaption class="fig-caption"><strong>Fig. 1.</strong> Points with index <em>i &le; t</em> are shown in sage, <em>i &gt; t</em> in terracotta, and edges crossing the split in luminous gold. Because the path is a single line, the null distribution of the crossing count <em>C(t)</em> depends only on the sample size <em>n</em>.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-mantra">vande guro&#7717; &#347;r&#299;-cara&#7751;&#257;ravindam</p>
+      <div class="footer-links">
+        <a href="https://scholar.google.co.in/citations?user=7qqUX0IAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9.5 12 15l10.5-5.5L12 4Z"/><path d="M5.5 11.7v4.6c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.6"/><path d="M22.5 9.5v5.2"/></svg>Scholar</a>
+        <a href="https://arxiv.org/search/?searchtype=author&amp;query=Ghoshal%2C+Spandan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>arXiv</a>
+        <a href="https://www.youtube.com/@Spandan_Ghoshal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>YouTube</a>
+        <a href="mailto:ghoshalspandan@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 6.2 8.4 6.8 8.4-6.8"/></svg>Email</a>
+      </div>
+      <p class="footer-meta">&copy; <span data-year>2026</span> Spandan Ghoshal</p>
+    </div>
+  </footer>
+
+  <script src="shpviz.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
